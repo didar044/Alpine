@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="//unpkg.com/alpinejs" defer></script>
+    
+</head>
+<body>
+     <div x-data="{message:'Hellow Word',htmlmessage:'<i>I am Didar</i>'}">
+            <div x-text="message">Hello</div>
+            <div x-html="htmlmessage">Hello</div>
+     </div>
+     <div x-data="messages">
+            <div x-text="message">Hello</div>
+            <div x-html="htmlmessage">Hello</div>
+            <button @click="doSomething()">Click Here</button>
+     </div>
+     <div x-data="{counter:'0'}">
+           <h1 x-text="counter"></h1>
+           <input type="text" :value="counter" style="font-size: 25px; margin: 5px; width: 400px;">
+           <input type="text" x-model="counter" style="font-size: 25px; margin: 5px; width: 400px;">
+           <div style="display: flex;">
+             <button @click="counter++">In+</button> <button @click="counter--">Di-</button> <button @click="counter=0">Re0</button>
+           </div>
+     </div>
+
+     <div>
+         <div style="margin: 20px; border: 1px solid ; padding: 10px;" x-data="{open:false}">
+            <div>
+                 <button @click="open=!open">Open</button>
+            </div>
+            <div x-show="open" x-transition> 
+                <h1>This is Open</h1>
+            </div>
+         </div>
+         <div style="margin: 20px; border: 1px solid ; padding: 10px;" x-data="{open:false}">
+            <div>
+                 <button @click="open=!open">Open</button>
+            </div>
+         
+            <div x-show="open" x-transition.duration.1000ms> 
+                <h1>This is Open</h1>
+            </div>
+         </div>
+      
+     </div>
+
+     <div style="background: rgb(234, 252, 249); padding: 10px;" x-data="{index:1}">
+         <div style="margin: 20px; border: 1px solid ; padding: 10px;" >
+            <div>
+                 <button @click="index=1">Open</button>
+            </div>
+            <div x-show="index==1" x-transition> 
+                <h1>This is Open</h1>
+            </div>
+         </div>
+         <div style="margin: 20px; border: 1px solid ; padding: 10px;" >
+            <div>
+                 <button @click="index=2">Open</button>
+            </div>
+         
+            <div x-show="index==2" x-transition> 
+                <h1>This is Open</h1>
+            </div>
+         </div>
+      
+     </div>
+    <div style="background: rgb(235, 232, 232); padding: 10px; margin: 10px; box-shadow: 10px 10px 10px 10px rgba(243, 239, 239, 0.2);">
+         <h1>Loop</h1>
+            <div x-data="frutes">
+               <template x-for="frute in frutes">
+                <li x-text="frute"></li>
+
+               </template>
+            </div>
+     </div> 
+       <div style="background: rgb(235, 232, 232); padding: 10px; margin: 10px; box-shadow: 10px 10px 10px 10px rgba(243, 239, 239, 0.2);">
+         <h1>Good Practice Loop</h1>
+            <div x-data="frutes">
+               <template x-for="frute in frutes" :key="frute">
+                <li x-text="frute"></li>
+
+               </template>
+            </div>
+     </div>
+     <script>
+        const messages={
+                  message:'Hellow Men',
+                  htmlmessage:'<i>I am Something</i>',
+                  doSomething(){
+
+                     this.message='Hi',
+                     this.htmlmessage='<h3 style="color:red">How Are You</h3>',
+                     alert('OK');        
+                }
+        };
+        const frutes=[
+            'banana',
+            'apple',
+            'orenge',
+            
+        ]
+     </script>
+</body>
+</html>

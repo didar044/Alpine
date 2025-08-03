@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Simple Modal Example</title>
+<style>
+
+
+ 
+  .modal-content {
+    background-color: #fefefe;
+    margin: 15% auto; 
+    padding: 20px;
+    border: 1px solid #888;
+   width: 300px;
+    
+    border-radius: 5px;
+  }
+
+
+</style>
+    <script src="//unpkg.com/alpinejs" defer></script>
+</head>
+<body style="background: gray;">
+
+<h2>Simple Modal Example</h2>
+
+<div x-data="{open:false}">
+<button id="openModalBtn" @click="open=true" >Open Modal</button>
+
+
+<div class="modal-content" x-show="open" @click.outside="open=false">
+
+    <h3>Modal Header</h3>
+    <p>This is a simple modal popup example.</p>
+    <button @click="open=false" >Close</button>
+  
+</div>
+</div>
+
+
+
+</body>
+</html>
